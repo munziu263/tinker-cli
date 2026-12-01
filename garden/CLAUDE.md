@@ -32,6 +32,7 @@ before touching anything.
 | `garden.json`, `levels.json` | the model: every feature with position, size, confidence and notes; the ground surface. The source of truth, edited by hand or by script |
 | `build.py`, `gardenkit/` | turn that into a Blender scene and the web model (`viewer/model/`, not committed) |
 | `viewer/` | the page. `tools/serve.py` previews it on port 8765 |
+| `tools/plan_sheet.py` | the model as black-and-white plan sheets to print and draw on (as it is, simplified; cleared to what is fixed; the same on a metre grid) |
 | `tools/survey/` | the surveying chain; each tool's docstring says what it is for |
 | `setup.sh` | sets up the Python environment on a new machine and says what is in place |
 | `tools/capture/`, `capture/markers_a4.pdf` | printed survey markers |

@@ -67,7 +67,7 @@ import sys
 print("Python", sys.version.split()[0], "in .venv")
 parts = (("numpy", "arrays"), ("scipy", "fitting"), ("PIL", "pictures"), ("pillow_heif", "the HEIC photographs phones take"),
          ("cv2", "printed markers, picture handling (OpenCV)"), ("pycolmap", "reconstruction from photographs (COLMAP)"),
-         ("bpy", "the model build (Blender as a module)"))
+         ("reportlab", "plan sheets to print"), ("bpy", "the model build (Blender as a module)"))
 for name, what in parts:
     try:
         m = importlib.import_module(name)

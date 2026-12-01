@@ -15,6 +15,10 @@ landscaper.
   model can be checked against the footage, and a sun study: the light as it falls on
   the 21st of any month at any hour, turned to the site's own north, to see where sun
   and shade lie.
+- `tools/plan_sheet.py` draws the same model as black-and-white sheets to print and draw
+  on, to scale: the garden as it is with everything that is carried about left out, and
+  the garden cleared to what is fixed (buildings, boundaries, trees), plain or on a
+  metre grid.
 - `tools/survey/` is the surveying: reconstruction, levelling, control, triangulation.
   `tools/capture/` prints the survey markers, and `CAPTURE.md` says how to photograph a
   site so that the result is accurate.
@@ -27,6 +31,7 @@ landscaper.
 bash setup.sh                       # a .venv with Python 3.13 and requirements.txt (needs uv); says what is in place
 .venv/bin/python build.py           # about a minute and a half
 .venv/bin/python tools/serve.py     # preview at http://localhost:8765
+.venv/bin/python tools/plan_sheet.py garden.json viewer/model out/garden-plan.pdf    # A4 sheets at 1:200 to print and draw on
 ```
 
 `setup.sh` is `uv venv --python 3.13 .venv` and `uv pip install -r requirements.txt` with

@@ -10,5 +10,6 @@ pillow-heif>=1.0              # reads the HEIC photographs phones take
 opencv-python-headless>=4.10  # markers, straightening, picture handling
 pycolmap>=3.12                # the reconstruction itself (COLMAP)
 pypdf>=5.0                    # reads the private drawings, to check that none of their words go public (tools/privcheck.py)
+reportlab>=4.0                # draws the plan sheets to print (tools/plan_sheet.py)
 # The model build (build.py): Blender as a Python module
 bpy>=4.2
