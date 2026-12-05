@@ -1,9 +1,16 @@
 """Preview the viewer locally.
 
     python tools/serve.py                      # http://localhost:8765
+    python tools/serve.py --offline DIR        # without an internet connection: see below
 
 viewer/index.html is written as page content only (no <html>/<head>/<body>), the form a
 Claude artifact is published in. This wraps it in the same skeleton for a normal browser.
+
+The page loads three.js from cdn.jsdelivr.net (an import map at the top of the page names
+the exact version), as the published copy does: a host that lets a page be shared will
+not pass a large bundled library it cannot read. On a machine that cannot reach that
+host, --offline DIR serves the same files from DIR, an unpacked copy of the npm package
+of the same version (`npm install three@0.170.0`, then DIR is node_modules/three).
 """
 import argparse
 import http.server
@@ -13,7 +20,8 @@ import socketserver
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIEWER = os.path.normpath(os.path.join(HERE, "..", "viewer"))
-CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0/"
+CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0/"      # as the page's import map has it
+LOCAL = "/local-three/"                                   # where --offline serves the same files
 
 SKELETON = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -46,10 +54,12 @@ def make_handler(offline):
             if path in ("/", "/index.html"):
                 html = open(os.path.join(VIEWER, "index.html"), encoding="utf8").read()
                 if offline:
-                    html = html.replace(CDN, "/vendor/three/")
+                    if CDN not in html:
+                        print(f"note: the page does not load {CDN}; --offline changes nothing", flush=True)
+                    html = html.replace(CDN, LOCAL)
                 return self._send(SKELETON.replace("__PAGE__", html).encode("utf8"), "text/html; charset=utf-8")
-            if offline and path.startswith("/vendor/three/"):
-                fp = os.path.normpath(os.path.join(offline, path[len("/vendor/three/"):]))
+            if offline and path.startswith(LOCAL):
+                fp = os.path.normpath(os.path.join(offline, path[len(LOCAL):]))
                 if fp.startswith(os.path.normpath(offline)) and os.path.isfile(fp):
                     return self._send(open(fp, "rb").read(), mimetypes.guess_type(fp)[0] or "text/javascript")
                 return self.send_error(404)
@@ -60,7 +70,7 @@ def make_handler(offline):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
-    ap.add_argument("--offline", default=None)
+    ap.add_argument("--offline", default=None, metavar="DIR", help="an unpacked three@0.170.0 npm package to use instead of the CDN")
     a = ap.parse_args()
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.ThreadingTCPServer(("127.0.0.1", a.port), make_handler(a.offline)) as srv:

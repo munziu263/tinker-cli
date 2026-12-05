@@ -10,7 +10,8 @@ landscaper.
   `levels.json` is the shape of the ground under it.
 - `build.py` turns that file into a Blender scene (`out/garden.blend`), a one-file
   `out/garden.glb`, and the web model the viewer loads (`viewer/model/`).
-- `viewer/` is the three.js page: orbit, a north-up plan, layer toggles, a tape measure,
+- `viewer/` is the three.js page (three.js itself comes from cdn.jsdelivr.net, at the
+  version the page's import map names): orbit, a north-up plan, layer toggles, a tape measure,
   a mode that puts the 3D camera exactly where the phone was for each still so the
   model can be checked against the footage, and a sun study: the light as it falls on
   the 21st of any month at any hour, turned to the site's own north, to see where sun

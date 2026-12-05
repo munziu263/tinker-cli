@@ -50,10 +50,15 @@ private standing notes. Keep everything private under `private/`:
 (`private/generators/`), they are the model's source and `garden.json` is their output:
 change the model there and run them, or the next run undoes the change.
 
-The owner also has a private published copy of the viewer; its `source/` folder is a
-second copy of the survey (`survey_cameras.json`, `survey_points_*.json`, with a README
-saying how to turn them back into the `survey.npz` the tools read), `interior.json` and
-the generators. Ask the owner for the link.
+The owner also has a published copy of the viewer, which they may share by link: it
+holds the page, the built model and the blurred stills, and nothing else. Never put a
+working file in it (the survey, `interior.json`, the generators, anything from
+`private/`), and keep everything it holds fit to be seen by anyone with the link. A
+host that lets a page be shared will not pass a large bundled library it cannot read:
+the page loads three.js from cdn.jsdelivr.net, at the version its import map names
+(`tools/serve.py --offline` previews it on a machine that cannot reach that host).
+Notes written before December 2026 say that copy also held a `source/` folder with the
+survey and `vendor/three-bundle.js`: both were taken out so that the page could be shared.
 
 ## The site grid
 

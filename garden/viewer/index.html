@@ -242,9 +242,33 @@
   <div id="loading"><div class="box"><span class="eyebrow">Garden survey model</span><div class="track"><div class="fill" id="load-fill"></div></div><p id="load-text">Loading the model&hellip;</p></div></div>
 </div>
 
+<script>
+// three.js comes from a public library host (below). If it has not started the page after a while (no
+// connection, or a network that blocks the host), say so rather than leave the loading bar standing still.
+setTimeout(() => {
+  const t = document.getElementById('load-text');
+  if (window.__gardenStarted || !t) return;
+  t.dataset.failed = '1';
+  t.textContent = 'The 3D library has not loaded. It comes from cdn.jsdelivr.net, which some office and school networks block: check the connection, then reload.';
+}, 20000);
+</script>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 <script type="module">
-// three.js r170 with OrbitControls and GLTFLoader, bundled into one local file (see vendor/THREE-LICENSE.txt)
-import { THREE, OrbitControls, GLTFLoader } from './vendor/three-bundle.js';
+// three.js r170 and two of its add-ons, exactly as the npm package has them
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+window.__gardenStarted = true;
+{
+  const t = document.getElementById('load-text');
+  if (t && t.dataset.failed) { delete t.dataset.failed; t.textContent = 'Loading the model…'; }
+}
 
 const $ = (id) => document.getElementById(id);
 const app = $('app'), stage = $('stage'), photo = $('photo');
